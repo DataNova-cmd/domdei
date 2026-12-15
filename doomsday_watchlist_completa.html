@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b12">
+<title>DOOMSDAY // Marvel Watchlist</title>
+<style>
+:root{
+  --bg:#080a10;--panel:#111622;--panel2:#171e2c;--red:#e43b3b;
+  --gold:#e5b85c;--text:#f4f1eb;--muted:#a5adbb;--line:#30394a;
+  --green:#62d69a;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:
+  radial-gradient(ellipse at 50% -15%,rgba(160,28,34,.34),transparent 48%),
+  linear-gradient(160deg,#090b12 0%,#101522 55%,#090b12 100%);
+  color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh;
+}
+header{padding:42px 18px 26px;text-align:center;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+header:before,header:after{content:"";position:absolute;top:0;width:1px;height:100%;background:linear-gradient(transparent,var(--red),transparent);opacity:.65}
+header:before{left:8%}header:after{right:8%}
+.kicker{letter-spacing:.32em;color:var(--gold);font-size:.72rem;font-weight:bold}
+h1{font-size:clamp(2.4rem,8vw,5.4rem);line-height:.95;margin:14px 0 10px;letter-spacing:.04em;text-shadow:0 0 28px rgba(228,59,59,.35)}
+h1 span{color:var(--red)}
+.subtitle{color:var(--muted);max-width:680px;margin:0 auto;line-height:1.5}
+.wrap{width:min(1050px,calc(100% - 28px));margin:22px auto 60px}
+.countdown{background:linear-gradient(135deg,rgba(122,20,27,.45),rgba(17,22,34,.96) 58%);border:1px solid #78343a;border-radius:18px;padding:22px;text-align:center;box-shadow:0 12px 40px #0006}
+.countdown h2{margin:0 0 7px;font-size:1rem;letter-spacing:.16em;color:var(--gold)}
+#targetLabel{color:var(--muted);font-size:.9rem}
+.clock{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:620px;margin:20px auto 4px}
+.timebox{background:#080b12b8;border:1px solid #394153;border-radius:12px;padding:13px 5px}
+.timebox strong{display:block;font-size:clamp(1.6rem,5vw,2.7rem);font-variant-numeric:tabular-nums}
+.timebox small{color:var(--muted);font-size:.7rem;letter-spacing:.12em}
+#countdownNote{color:var(--gold);font-size:.85rem;margin-top:12px;min-height:1em}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px;text-align:center}
+.stat strong{font-size:1.5rem;display:block;font-variant-numeric:tabular-nums}
+.stat span{font-size:.75rem;color:var(--muted)}
+.runtime-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 16px}
+.runtime-card{background:linear-gradient(145deg,#171e2c,#101520);border:1px solid #42404a;border-radius:13px;padding:14px;text-align:center}
+.runtime-card span{display:block;color:var(--gold);font-size:.68rem;letter-spacing:.1em;margin-bottom:8px;font-weight:bold}
+.runtime-card strong{font-size:clamp(1rem,3vw,1.45rem);font-variant-numeric:tabular-nums}
+.progress-wrap{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:18px}
+.progress-top{display:flex;justify-content:space-between;gap:12px;font-size:.9rem;margin-bottom:10px}
+.track{height:10px;background:#293142;border-radius:99px;overflow:hidden}
+#progressBar{height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:99px;transition:width .25s}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0}
+input[type="search"],select,.btn{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 13px;font-size:.9rem}
+input[type="search"]{flex:1;min-width:180px}
+.btn{cursor:pointer;font-weight:bold}
+.btn:hover{border-color:var(--gold)}
+.btn.danger{color:#ffaaaa}
+.section-title{display:flex;align-items:center;gap:12px;margin:25px 0 12px;color:var(--gold);font-size:.82rem;letter-spacing:.16em}
+.section-title:after{content:"";height:1px;background:var(--line);flex:1}
+.movie-list{display:grid;gap:8px}
+.movie{display:grid;grid-template-columns:46px 1fr auto;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;transition:.18s}
+.movie:hover{border-color:#765052;transform:translateY(-1px)}
+.movie.watched{background:linear-gradient(90deg,rgba(31,83,62,.32),var(--panel));border-color:#35664f}
+.check{width:24px;height:24px;accent-color:var(--green);cursor:pointer;justify-self:center}
+.num{font-size:.72rem;color:var(--muted);text-align:center}
+.movie-title{font-weight:bold;line-height:1.35}
+.movie-meta{font-size:.76rem;color:var(--muted);margin-top:4px}
+.duration{font-size:.78rem;color:var(--gold);white-space:nowrap}
+.empty{color:var(--muted);text-align:center;padding:25px;display:none}
+footer{text-align:center;color:var(--muted);font-size:.75rem;padding:25px 12px 40px}
+@media(max-width:520px){
+ header{padding-top:32px}.clock{gap:6px}.timebox{padding:10px 2px}
+ .movie{grid-template-columns:34px 1fr auto;gap:8px;padding:10px}
+ .duration{font-size:.7rem}.stats{gap:7px}.stat{padding:11px 4px}
+ .stat strong{font-size:1.25rem}
+ .runtime-stats{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">MARVEL MULTIVERSE // WATCH PROJECT</div>
+  <h1>AVENGERS<br><span>DOOMSDAY</span></h1>
+  <p class="subtitle">Tu archivo de preparación. Marca cada película cuando la hayas visto y controla cuánto te queda para el gran día.</p>
+</header>
+
+<main class="wrap">
+  <section class="countdown" aria-label="Cuenta atrás">
+    <h2>CUENTA ATRÁS PARA EL EVENTO</h2>
+    <div id="targetLabel">Sábado 19 de diciembre de 2026 · 18:00 (hora peninsular española)</div>
+    <div class="clock">
+      <div class="timebox"><strong id="days">—</strong><small>DÍAS</small></div>
+      <div class="timebox"><strong id="hours">—</strong><small>HORAS</small></div>
+      <div class="timebox"><strong id="minutes">—</strong><small>MINUTOS</small></div>
+      <div class="timebox"><strong id="seconds">—</strong><small>SEGUNDOS</small></div>
+    </div>
+    <div id="countdownNote"></div>
+  </section>
+
+  <section class="stats" aria-label="Estadísticas">
+    <div class="stat"><strong id="seenCount">0/51</strong><span>VISTAS</span></div>
+    <div class="stat"><strong id="leftCount">51</strong><span>PENDIENTES</span></div>
+    <div class="stat"><strong id="percent">0%</strong><span>COMPLETADO</span></div>
+  </section>
+
+  <section class="runtime-stats" aria-label="Tiempo de visionado">
+    <div class="runtime-card"><span>TIEMPO VISTO</span><strong id="watchedTime">0 h 00 min</strong></div>
+    <div class="runtime-card"><span>DURACIÓN TOTAL</span><strong id="totalTime">0 h 00 min</strong></div>
+    <div class="runtime-card"><span>TIEMPO PENDIENTE</span><strong id="remainingTime">0 h 00 min</strong></div>
+  </section>
+
+  <section class="progress-wrap">
+    <div class="progress-top"><strong>PROGRESO DE LA MISIÓN</strong><span id="progressText">0 de 51</span></div>
+    <div class="track"><div id="progressBar"></div></div>
+  </section>
+
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="Buscar película..." aria-label="Buscar película">
+    <select id="filter" aria-label="Filtrar películas">
+      <option value="all">Todas</option>
+      <option value="pending">Pendientes</option>
+      <option value="watched">Vistas</option>
+    </select>
+    <button class="btn" id="markAll">Marcar todas</button>
+    <button class="btn danger" id="reset">Reiniciar</button>
+  </div>
+
+  <div id="lists"></div>
+  <div class="empty" id="empty">No se han encontrado películas.</div>
+</main>
+<footer>DOOMSDAY WATCHLIST · Tu progreso se guarda en este navegador en este dispositivo.</footer>
+
+<script>
+const movies = [
+["2000–2010",[
+["X-Men",2000,"1 h 44 min"],["Spider-Man",2002,"2 h 01 min"],["X2: X-Men United",2003,"2 h 13 min"],["Spider-Man 2",2004,"2 h 07 min"],
+["Los 4 Fantásticos",2005,"1 h 46 min"],["X-Men: La decisión final",2006,"1 h 44 min"],["Spider-Man 3",2007,"2 h 19 min"],
+["Los 4 Fantásticos y Silver Surfer",2007,"1 h 32 min"],["Iron Man",2008,"2 h 06 min"],
+["El increíble Hulk",2008,"1 h 52 min"],["X-Men orígenes: Lobezno",2009,"1 h 47 min"],
+["Iron Man 2",2010,"2 h 04 min"]]],
+["2011–2015",[
+["Thor",2011,"1 h 55 min"],["X-Men: Primera generación",2011,"2 h 11 min"],["The Amazing Spider-Man",2012,"2 h 16 min"],
+["Capitán América: El primer vengador",2011,"2 h 04 min"],["Los Vengadores",2012,"2 h 23 min"],
+["Iron Man 3",2013,"2 h 10 min"],["Lobezno inmortal",2013,"2 h 06 min"],
+["Thor: El mundo oscuro",2013,"1 h 52 min"],["Capitán América: El soldado de invierno",2014,"2 h 16 min"],
+["X-Men: Días del futuro pasado",2014,"2 h 11 min"],["The Amazing Spider-Man 2: El poder de Electro",2014,"2 h 22 min"],["Guardianes de la Galaxia",2014,"2 h 01 min"],
+["Vengadores: La era de Ultrón",2015,"2 h 21 min"],["Ant-Man",2015,"1 h 57 min"],
+["Los 4 Fantásticos (2015)",2015,"1 h 40 min"]]],
+["2016–2020",[
+["Deadpool",2016,"1 h 48 min"],["Capitán América: Civil War",2016,"2 h 27 min"],
+["X-Men: Apocalipsis",2016,"2 h 24 min"],["Doctor Strange",2016,"1 h 55 min"],
+["Guardianes de la Galaxia Vol. 2",2017,"2 h 16 min"],["Logan",2017,"2 h 17 min"],
+["Spider-Man: Homecoming",2017,"2 h 13 min"],["Thor: Ragnarok",2017,"2 h 10 min"],
+["Black Panther",2018,"2 h 14 min"],["Vengadores: Infinity War",2018,"2 h 29 min"],
+["Deadpool 2",2018,"1 h 59 min"],["Ant-Man y la Avispa",2018,"1 h 58 min"],
+["Capitana Marvel",2019,"2 h 03 min"],["Vengadores: Endgame",2019,"3 h 01 min"],
+["X-Men: Fénix Oscura",2019,"1 h 54 min"],["Spider-Man: Lejos de casa",2019,"2 h 09 min"],
+["Los nuevos mutantes",2020,"1 h 34 min"]]],
+["2021–2025",[
+["Viuda Negra",2021,"2 h 14 min"],["Eternals",2021,"2 h 36 min"],["Shang-Chi y la leyenda de los Diez Anillos",2021,"2 h 12 min"],
+["Spider-Man: No Way Home",2021,"2 h 28 min"],["Doctor Strange en el multiverso de la locura",2022,"2 h 06 min"],
+["Black Panther: Wakanda Forever",2022,"2 h 41 min"],["Thor: Love and Thunder",2022,"1 h 59 min"],["Ant-Man y la Avispa: Quantumanía",2023,"2 h 04 min"],
+["Guardianes de la Galaxia Vol. 3",2023,"2 h 30 min"],["The Marvels",2023,"1 h 45 min"],
+["Deadpool y Lobezno",2024,"2 h 08 min"],["Capitán América: Brave New World",2025,"1 h 58 min"],
+["Thunderbolts*",2025,"2 h 07 min"],["Los 4 Fantásticos: Primeros pasos",2025,"1 h 55 min"],["Spider-Man: Brand New Day",2026,"2 h 25 min"]]]
+];
+
+const STORAGE_KEY = "doomsday-watchlist-v1";
+let watched = {};
+try { watched = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch(e) { watched = {}; }
+const allMovies = movies.flatMap(group => group[1]);
+const lists = document.getElementById("lists");
+
+function save(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(watched)); }
+function render(){
+  lists.innerHTML = "";
+  let visible = 0, index = 0;
+  const query = document.getElementById("search").value.trim().toLocaleLowerCase("es");
+  const filter = document.getElementById("filter").value;
+  movies.forEach(([period, entries]) => {
+    const section = document.createElement("section");
+    const title = document.createElement("div");
+    title.className = "section-title"; title.textContent = period;
+    const list = document.createElement("div"); list.className = "movie-list";
+    entries.forEach(([name, year, duration]) => {
+      index++;
+      const key = name + "-" + year;
+      const isWatched = !!watched[key];
+      const matches = name.toLocaleLowerCase("es").includes(query) || String(year).includes(query);
+      const passes = filter === "all" || (filter === "watched" && isWatched) || (filter === "pending" && !isWatched);
+      if(!matches || !passes) return;
+      visible++;
+      const row = document.createElement("label"); row.className = "movie" + (isWatched ? " watched" : "");
+      const num = document.createElement("span"); num.className = "num"; num.textContent = String(index).padStart(2,"0");
+      const check = document.createElement("input"); check.type = "checkbox"; check.className = "check";
+      check.checked = isWatched; check.setAttribute("aria-label","Marcar " + name + " como vista");
+      check.addEventListener("change", () => { watched[key] = check.checked; save(); render(); });
+      const info = document.createElement("div");
+      const movieTitle = document.createElement("div"); movieTitle.className = "movie-title"; movieTitle.textContent = name;
+      const meta = document.createElement("div"); meta.className = "movie-meta"; meta.textContent = year;
+      info.append(movieTitle,meta);
+      const time = document.createElement("span"); time.className = "duration"; time.textContent = duration;
+      row.append(num,check,info,time); list.append(row);
+    });
+    if(list.children.length){ section.append(title,list); lists.append(section); }
+  });
+  document.getElementById("empty").style.display = visible ? "none" : "block";
+  const count = allMovies.filter(([name,year]) => watched[name+"-"+year]).length;
+  const total = allMovies.length, pct = Math.round(count/total*100);
+
+  // Calcula automáticamente las horas vistas, totales y pendientes.
+  const toMinutes = duration => {
+    const match = duration.match(/(\d+)\s*h\s*(\d+)\s*min/i);
+    return match ? Number(match[1])*60 + Number(match[2]) : 0;
+  };
+  const totalMinutes = allMovies.reduce((sum, movie) => sum + toMinutes(movie[2]), 0);
+  const watchedMinutes = allMovies.reduce((sum, movie) => {
+    const [name, year, duration] = movie;
+    return sum + (watched[name+"-"+year] ? toMinutes(duration) : 0);
+  }, 0);
+  const formatTime = minutes => {
+    const hours = Math.floor(minutes/60), mins = minutes%60;
+    return hours + " h " + String(mins).padStart(2,"0") + " min";
+  };
+  document.getElementById("watchedTime").textContent = formatTime(watchedMinutes);
+  document.getElementById("totalTime").textContent = formatTime(totalMinutes);
+  document.getElementById("remainingTime").textContent = formatTime(totalMinutes-watchedMinutes);
+  document.getElementById("seenCount").textContent = count+"/"+total;
+  document.getElementById("leftCount").textContent = total-count;
+  document.getElementById("percent").textContent = pct+"%";
+  document.getElementById("progressText").textContent = count+" de "+total;
+  document.getElementById("progressBar").style.width = pct+"%";
+}
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("filter").addEventListener("change",render);
+document.getElementById("markAll").addEventListener("click",()=>{
+  if(!confirm("¿Marcar las 51 películas como vistas?")) return;
+  allMovies.forEach(([name,year])=>watched[name+"-"+year]=true); save(); render();
+});
+document.getElementById("reset").addEventListener("click",()=>{
+  if(!confirm("¿Seguro que quieres borrar todo tu progreso?")) return;
+  watched={}; save(); render();
+});
+
+// 19 de diciembre de 2026 a las 18:00, hora peninsular española.
+// Europe/Madrid gestiona automáticamente el horario de verano/invierno.
+const target = new Date("2026-12-19T18:00:00+01:00");
+const pad = n => String(n).padStart(2,"0");
+function tick(){
+  let diff = target.getTime()-Date.now();
+  if(diff <= 0){
+    ["days","hours","minutes","seconds"].forEach(id=>document.getElementById(id).textContent="00");
+    document.getElementById("countdownNote").textContent="¡Ha llegado el momento!";
+    return;
+  }
+  const days=Math.floor(diff/86400000); diff%=86400000;
+  const hours=Math.floor(diff/3600000); diff%=3600000;
+  const minutes=Math.floor(diff/60000); diff%=60000;
+  const seconds=Math.floor(diff/1000);
+  document.getElementById("days").textContent=pad(days);
+  document.getElementById("hours").textContent=pad(hours);
+  document.getElementById("minutes").textContent=pad(minutes);
+  document.getElementById("seconds").textContent=pad(seconds);
+  document.getElementById("countdownNote").textContent="Cada película te acerca al día señalado.";
+}
+render(); tick(); setInterval(tick,1000);
+</script>
+</body>
+</html>
